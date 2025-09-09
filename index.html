@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type="range"]:focus { outline: none; }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 2px;
+      background: #dfe6ff;
+      border-radius: 9999px;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 2px;
+      background: #dfe6ff;
+      border-radius: 9999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 24px;
+      width: 6px;
+      border-radius: 9999px;
+      background: #6b7cff;
+      border: 2px solid white;
+      margin-top: -11px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+    input[type="range"]::-moz-range-thumb {
+      height: 24px;
+      width: 6px;
+      border-radius: 9999px;
+      background: #6b7cff;
+      border: 2px solid white;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body class="bg-[#0B0620] text-white flex items-center justify-center min-h-screen px-4 md:px-6">
+
+  <div class="text-center w-full max-w-6xl">
+    <!-- Heading -->
+    <h1 class="text-4xl md:text-6xl font-display font-semibold mb-3 tracking-tight leading-tight">Transparent and flexible pricing</h1>
+    <p class="text-base md:text-lg text-white/80 font-display font-semibold leading-snug">Pay only for what you use.</p>
+    <p class="text-sm md:text-base text-white/70 font-display mb-8 leading-relaxed">Start with your reserved monthly logs and seamlessly scale with flexible pay-as-you-go pricing when you need more.</p>
+    
+    <!-- Card -->
+    <div class="bg-white text-black rounded-2xl shadow-xl p-6 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+
+      <!-- Left Section -->
+      <div class="md:col-span-2 space-y-8 text-left">
+
+        <!-- Plan + Payment Terms Row -->
+        <div class="flex flex-col md:flex-row md:items-start md:space-x-32 space-y-6 md:space-y-0 md:pl-20">
+          
+          <!-- Paid Plan -->
+          <div>
+            <p class="font-semibold mb-3">Choose your paid plan</p>
+            <div class="flex space-x-8">
+              <label class="flex items-center space-x-2 cursor-pointer select-none">
+                <input type="radio" name="plan" class="w-4 h-4 accent-indigo-500" checked>
+                <span>Pro</span>
+              </label>
+              <label class="flex items-center space-x-2 cursor-pointer select-none">
+                <input type="radio" name="plan" class="w-4 h-4 accent-indigo-500">
+                <span>Team</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Payment Terms -->
+          <div class="text-center md:ml-16">
+            <p class="font-semibold mb-3">Payment terms</p>
+            <div class="flex justify-center space-x-8">
+              <label class="flex items-center space-x-2 cursor-pointer select-none">
+                <input type="radio" name="payment" class="w-4 h-4 accent-indigo-500" checked>
+                <span>Monthly</span>
+              </label>
+              <label class="flex items-center space-x-2 cursor-pointer select-none">
+                <input type="radio" name="payment" class="w-4 h-4 accent-indigo-500">
+                <span>Yearly</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider -->
+        <div class="w-full">
+          <div class="flex items-center justify-between mb-2">
+            <p class="font-semibold">Pre-reserved monthly Logs</p>
+            <p class="font-semibold" id="logValue">2.000.000</p>
+          </div>
+          <input id="logSlider" type="range" min="1" max="10" value="2">
+          <div class="flex justify-between text-gray-500 text-sm mt-2">
+            <span>1M</span>
+            <span>10M</span>
+          </div>
+        </div>
+
+        <!-- Pay-as-you-go Info -->
+        <div class="text-gray-700 text-sm leading-5 max-w-2xl">
+          <p class="font-bold text-black mb-2">Pay-as-you-go Logs</p>
+          <p>Pay-as-you-go logs allow you to send unlimited logs beyond your pre-reserved limit, giving you the flexibility to keep monitoring your application without interruptions.</p>
+          <p>Additional logs are billed at <span class="font-bold text-black">3,00 € per 1.000.000 logs</span>, in 1M log batches, at the end of each month.</p>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="flex flex-col items-center justify-center space-y-6">
+        <p class="text-black text-base font-display font-extrabold mt-10 mb-1">Pre-reserved Pricing</p>
+        <p class="tracking-tight" aria-live="polite">
+          <span class="text-3xl md:text-3xl font-extrabold align-baseline" id="priceValue">49€</span>
+          <span class="text-2xl md:text-3xl font-semibold align-baseline text-black">/month</span>
+        </p>
+        <button class="px-9 md:px-12 h-12 rounded-full bg-[#E9E8EE] text-gray-800 font-semibold hover:bg-[#e2e1e8] transition-colors shadow-[0_2px_0_rgba(0,0,0,0.05)] border border-black/5 w-full md:w-[300px]">Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const slider = document.getElementById("logSlider");
+    const logValue = document.getElementById("logValue");
+    const price = document.getElementById("priceValue");
+
+    // base price per 1M logs
+    const basePrice = 24.5; // since 2M = 49€
+
+    slider.addEventListener("input", () => {
+      const logs = slider.value * 1000000;
+      const formattedLogs = logs.toLocaleString("de-DE"); // 2.000.000 style
+      logValue.textContent = formattedLogs;
+
+      // Update price
+      const totalPrice = (slider.value * basePrice).toFixed(0);
+      price.textContent = `${totalPrice}€`;
+    });
+    // initialize aria-live pair text on first load too
+    window.addEventListener('DOMContentLoaded', () => {
+      const logs = slider.value * 1000000;
+      logValue.textContent = logs.toLocaleString("de-DE");
+      price.textContent = `${(slider.value * basePrice).toFixed(0)}€`;
+    });
+  </script>
+
+</body>
+</html>
